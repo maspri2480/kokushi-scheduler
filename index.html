@@ -21,8 +21,8 @@
         </div>
       </div>
       <div class="header-actions">
-        <button class="btn btn-accent btn-sm" id="openReportModalBtn" type="button">+ 実施報告</button>
-        <button class="btn btn-primary btn-sm" id="openQrModalBtn" type="button">QR同期</button>
+        <button class="btn btn-primary btn-sm" id="openReportModalBtn" type="button">+ 実施報告</button>
+        <button class="btn btn-outline btn-sm" id="openQrModalBtn" type="button">QR同期</button>
         <button class="btn btn-outline btn-sm" id="openBackupModalBtn" type="button">JSON</button>
         <button class="btn btn-outline btn-sm" id="openSettingsModalBtn" type="button">目標設定</button>
       </div>
@@ -65,7 +65,7 @@
               <div class="card-sub" id="shortDateText">2027-03-31</div>
             </div>
             <div class="quota-box">
-              <div class="metric-caption">1日の必要ノルマ（未実施基準）</div>
+              <div class="metric-caption">1日の必要ノルマ</div>
               <div class="quota-value">
                 <strong id="dailyQuota">--</strong>
                 <span>問 / 日</span>
@@ -87,7 +87,7 @@
       </div>
 
       <!-- 2. 模試カウントダウン枠 -->
-      <section class="card mock-section">
+      <section class="card">
         <div class="section-header">
           <h2>模試・マイルストーン</h2>
           <button class="btn btn-outline btn-xs" id="addMockBtn" type="button">+ 追加</button>
@@ -95,16 +95,16 @@
         <div class="mock-list" id="mockList"></div>
       </section>
 
-      <!-- 3. 全体進捗サマリー（3色ドーナツ & 各種アクション） -->
+      <!-- 3. 全体進捗サマリー（シンプルな2色ドーナツ） -->
       <section class="card">
         <div class="section-header wrap">
           <div>
-            <h2>QB 全体進捗（青・赤・灰）</h2>
-            <p class="section-note">青：正解 ／ 赤：不正解（要復習） ／ 灰：未実施</p>
+            <h2>QB 全体進捗</h2>
+            <p class="section-note">全問題数と残り問題数から実施進捗を自動集計しています。</p>
           </div>
           <div class="header-tools">
-            <button class="btn btn-accent btn-sm" id="openReportModalBtn2" type="button">+ 実施を報告</button>
-            <button class="btn btn-primary btn-sm" id="openMedilinkModalBtn" type="button">mediLink JSON一括取込</button>
+            <button class="btn btn-primary btn-sm" id="openReportModalBtn2" type="button">+ 実施を報告</button>
+            <button class="btn btn-outline btn-sm" id="openBulkEditBtn" type="button">一括設定（全数・残り）</button>
           </div>
         </div>
 
@@ -113,42 +113,26 @@
             <canvas id="overallChart" aria-label="QB全体進捗チャート"></canvas>
             <div class="chart-center-text">
               <strong id="chartCenterPct">0%</strong>
-              <span>実施率</span>
+              <span>達成率</span>
             </div>
           </div>
 
-          <div class="summary-detail">
-            <div class="color-stat-grid">
-              <div class="color-stat blue">
-                <span class="dot dot-blue"></span>
-                <span class="stat-label">青（正解）</span>
-                <strong id="totalBlueText">0 問</strong>
-              </div>
-              <div class="color-stat red">
-                <span class="dot dot-red"></span>
-                <span class="stat-label">赤（不正解）</span>
-                <strong id="totalRedText">0 問</strong>
-              </div>
-              <div class="color-stat gray">
-                <span class="dot dot-gray"></span>
-                <span class="stat-label">灰（未実施）</span>
-                <strong id="totalGrayText">0 問</strong>
-              </div>
+          <div class="summary-stats">
+            <div class="stat-box primary">
+              <span>実施済（累計）</span>
+              <strong id="totalSolvedText">0 問</strong>
             </div>
-
-            <div class="summary-meta-row">
-              <div class="meta-box">
-                <span>全体実施率（青+赤）</span>
-                <strong id="overallAttemptRateText">0.0%</strong>
-              </div>
-              <div class="meta-box">
-                <span>実施済の正答率（青 / 青+赤）</span>
-                <strong id="overallAccuracyText">--%</strong>
-              </div>
-              <div class="meta-box">
-                <span>目標総問題数</span>
-                <strong id="totalTargetText">0 問</strong>
-              </div>
+            <div class="stat-box remain">
+              <span>残り問題数</span>
+              <strong id="totalRemainText">0 問</strong>
+            </div>
+            <div class="stat-box">
+              <span>目標総問題数</span>
+              <strong id="totalTargetText">0 問</strong>
+            </div>
+            <div class="stat-box">
+              <span>完了科目数</span>
+              <strong id="completedSubjectsText">0 / 26</strong>
             </div>
           </div>
         </div>
@@ -158,17 +142,18 @@
       <section class="card">
         <div class="section-header wrap">
           <div>
-            <h2>QBオンライン 科目・臓器別進捗</h2>
-            <p class="section-note">青・赤の数値は直接入力または「報告」から更新できます。</p>
+            <h2>科目・臓器別進捗（A〜Z）</h2>
+            <p class="section-note">各科目の「残り問題数」を直接修正するか、「+ 報告」で日々の演習を積み上げられます。</p>
           </div>
           <div class="header-tools">
             <select id="subjectSortSelect" class="input-sm" aria-label="並び替え">
-              <option value="default">デフォルト順</option>
-              <option value="rateAsc">実施率が低い順</option>
-              <option value="rateDesc">実施率が高い順</option>
-              <option value="redDesc">赤（不正解）が多い順</option>
-              <option value="remainDesc">未実施が多い順</option>
+              <option value="default">A〜Z順</option>
+              <option value="remainDesc">残りが多い順</option>
+              <option value="remainAsc">残りが少ない順</option>
+              <option value="rateAsc">達成率が低い順</option>
+              <option value="rateDesc">達成率が高い順</option>
             </select>
+            <button class="btn btn-outline btn-sm" id="openJsonImportBtn" type="button">JSON貼付</button>
             <button class="btn btn-outline btn-sm" id="addSubjectBtn" type="button">+ 科目追加</button>
           </div>
         </div>
@@ -181,15 +166,15 @@
         <div class="section-header">
           <div>
             <h2>最近の実施報告ログ</h2>
-            <p class="section-note">誤入力した場合は「取消」で科目数値ごと元に戻せます。</p>
+            <p class="section-note">誤入力した場合は「取消」で科目の進捗ごと元に戻せます。</p>
           </div>
           <span class="badge-muted" id="logCountBadge">0件</span>
         </div>
         <div class="log-list" id="logList"></div>
       </section>
 
-      <!-- 6. 動画講座・予備枠（下部へ配置） -->
-      <section class="card lecture-card">
+      <!-- 6. 動画講座・予備枠（最下部） -->
+      <section class="card">
         <div class="section-header">
           <h2>動画講座・予備枠</h2>
           <button class="btn btn-outline btn-xs" id="editLectureBtn" type="button">編集</button>
@@ -200,7 +185,7 @@
             <span id="lecturePctText">0%</span>
           </div>
           <div class="progress-track lg">
-            <div class="progress-fill fill-teal" id="lectureBar" style="width: 0%"></div>
+            <div class="progress-fill" id="lectureBar" style="width: 0%"></div>
           </div>
           <div class="lecture-count-row">
             <span id="lectureCountText">0 / 300 コマ</span>
@@ -232,7 +217,7 @@
   <div class="modal-backdrop" id="reportModal" aria-hidden="true">
     <div class="modal">
       <div class="modal-header">
-        <h3>学習の実施を報告</h3>
+        <h3>実施を報告</h3>
         <button class="icon-close" data-close-modal="reportModal" type="button">&times;</button>
       </div>
       <form id="reportForm" class="modal-body">
@@ -243,45 +228,83 @@
         </div>
 
         <div class="form-group">
-          <label>報告タイプ</label>
-          <div class="mode-toggle">
-            <label class="mode-option">
-              <input type="radio" name="reportMode" value="new" checked />
-              <span>新規演習（灰 → 青・赤）</span>
-            </label>
-            <label class="mode-option">
-              <input type="radio" name="reportMode" value="review" />
-              <span>復習クリア（赤 → 青）</span>
-            </label>
+          <label for="reportCountInput">今回実施した問題数（新規に解いた数）</label>
+          <input type="number" id="reportCountInput" class="input input-lg-num" min="1" value="10" required />
+          <div class="quick-chip-row">
+            <button class="btn btn-outline btn-xs" data-add-report-count="5" type="button">+5問</button>
+            <button class="btn btn-outline btn-xs" data-add-report-count="10" type="button">+10問</button>
+            <button class="btn btn-outline btn-xs" data-add-report-count="20" type="button">+20問</button>
+            <button class="btn btn-outline btn-xs" id="fillRemainingBtn" type="button">残りを全て完了</button>
           </div>
-        </div>
-
-        <div id="reportModeNewFields" class="form-grid-2">
-          <div class="form-group">
-            <label for="reportNewBlue" class="text-blue">青（正解） +問</label>
-            <input type="number" id="reportNewBlue" class="input" min="0" value="0" />
-          </div>
-          <div class="form-group">
-            <label for="reportNewRed" class="text-red">赤（不正解） +問</label>
-            <input type="number" id="reportNewRed" class="input" min="0" value="0" />
-          </div>
-        </div>
-
-        <div id="reportModeReviewFields" class="form-group" style="display: none;">
-          <label for="reportReviewCleared" class="text-blue">赤を解き直して正解（青へ移動）した問数</label>
-          <input type="number" id="reportReviewCleared" class="input" min="0" value="0" />
         </div>
 
         <div class="form-group">
           <label for="reportNote">メモ（任意）</label>
-          <input type="text" id="reportNote" class="input" placeholder="例: 心電図・不整脈、118回過去問 など" />
+          <input type="text" id="reportNote" class="input" placeholder="例: 食道・胃疾患、118回過去問 など" />
         </div>
 
         <div class="modal-footer-inline">
           <button class="btn btn-outline" data-close-modal="reportModal" type="button">キャンセル</button>
-          <button class="btn btn-accent" type="submit">報告して進捗に反映</button>
+          <button class="btn btn-primary" type="submit">報告して進捗に反映</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- ==================== モーダル: 全科目 一括初期設定 ==================== -->
+  <div class="modal-backdrop" id="bulkEditModal" aria-hidden="true">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3>全問題数・残り問題数の一括設定</h3>
+        <button class="icon-close" data-close-modal="bulkEditModal" type="button">&times;</button>
+      </div>
+      <form id="bulkEditForm" class="modal-body">
+        <p class="modal-desc">
+          2027年版の「全問題数」と現在の「残り問題数」を一覧でまとめて入力できます。実施済数は自動で計算されます。
+        </p>
+        <div class="bulk-table-wrap">
+          <table class="bulk-table">
+            <thead>
+              <tr>
+                <th>科目</th>
+                <th>全問題数</th>
+                <th>残り問題数</th>
+                <th>実施済（自動）</th>
+              </tr>
+            </thead>
+            <tbody id="bulkEditTableBody"></tbody>
+          </table>
+        </div>
+        <div class="modal-footer-inline">
+          <button class="btn btn-outline" data-close-modal="bulkEditModal" type="button">キャンセル</button>
+          <button class="btn btn-primary" type="submit">すべての変更を一括保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== モーダル: JSON貼付（全数・残り対応） ==================== -->
+  <div class="modal-backdrop" id="jsonImportModal" aria-hidden="true">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3>JSON貼り付けによる進捗一括更新</h3>
+        <button class="icon-close" data-close-modal="jsonImportModal" type="button">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">
+          <code>total</code>（全問題数）と <code>remaining</code>（残り問題数）または <code>solved</code>（実施済数）を含むJSON配列を貼り付けると一括更新されます。
+        </p>
+        <textarea
+          id="bulkJsonInput"
+          class="textarea code-font"
+          rows="9"
+          placeholder='[{"name": "A 消化管", "total": 291, "remaining": 23}, {"name": "B 肝・胆・膵", "total": 240, "remaining": 0}]'
+        ></textarea>
+        <div class="modal-footer-inline">
+          <button class="btn btn-outline" data-close-modal="jsonImportModal" type="button">キャンセル</button>
+          <button class="btn btn-primary" id="applyBulkJsonBtn" type="button">JSONを反映</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -294,56 +317,13 @@
       </div>
       <div class="modal-body center">
         <p class="modal-desc">
-          現在の進捗データを圧縮してURL化しました。スマホのカメラで読み取ると最新データをインポートできます（実施ログは容量最適化のため直近10件のみ同期されます）。
+          現在の進捗データを圧縮してURL化しました。スマホのカメラで読み取ると最新データをインポートできます（ログは直近10件を同期）。
         </p>
         <div id="qrCodeContainer" class="qr-box"></div>
         <p class="qr-meta" id="qrMetaInfo"></p>
         <div class="url-copy-row">
           <input type="text" id="syncUrlInput" class="input" readonly />
           <button class="btn btn-primary btn-sm" id="copySyncUrlBtn" type="button">URLコピー</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== モーダル: mediLink JSON取り込み ==================== -->
-  <div class="modal-backdrop" id="medilinkModal" aria-hidden="true">
-    <div class="modal modal-lg">
-      <div class="modal-header">
-        <h3>mediLink進捗 JSON一括取り込み（青・赤・灰対応）</h3>
-        <button class="icon-close" data-close-modal="medilinkModal" type="button">&times;</button>
-      </div>
-      <div class="modal-body">
-        <div class="step-box">
-          <div class="step-header">
-            <strong>STEP 1: Gemini用抽出プロンプトをコピー</strong>
-            <button class="btn btn-outline btn-xs" id="copyGeminiPromptBtn" type="button">プロンプトをコピー</button>
-          </div>
-          <p class="step-desc">
-            mediLinkの進捗画面スクショをGeminiに添付し、コピーしたプロンプトを送信してください。青（正解）・赤（不正解）・灰（未実施）/総問題数を自動でJSON化します。
-          </p>
-        </div>
-
-        <div class="step-box">
-          <div class="step-header">
-            <strong>STEP 2: 出力されたJSONを貼り付けて反映</strong>
-          </div>
-          <textarea
-            id="medilinkJsonInput"
-            class="textarea code-font"
-            rows="9"
-            placeholder='[{"name": "循環器", "blue": 210, "red": 35, "gray": 235, "total": 480}]'
-          ></textarea>
-          <div class="form-check">
-            <label>
-              <input type="checkbox" id="updateTotalCheckbox" checked />
-              JSONに <code>total</code>（または青+赤+灰の合計）が含まれる場合は総問題数も更新する
-            </label>
-          </div>
-          <div class="modal-footer-inline">
-            <button class="btn btn-outline" data-close-modal="medilinkModal" type="button">キャンセル</button>
-            <button class="btn btn-primary" id="applyMedilinkJsonBtn" type="button">進捗を一括反映</button>
-          </div>
         </div>
       </div>
     </div>
@@ -404,7 +384,7 @@
         <hr class="divider" />
         <div class="backup-block">
           <strong>初期データにリセット</strong>
-          <p class="modal-desc">すべての編集内容を破棄して初期状態に戻します。</p>
+          <p class="modal-desc">すべての編集内容を破棄してA〜Z 26科目の初期状態に戻します。</p>
           <button class="btn btn-danger btn-sm" id="resetDataBtn" type="button">データを初期化</button>
         </div>
       </div>
