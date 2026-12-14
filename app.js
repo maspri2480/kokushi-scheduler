@@ -3,37 +3,38 @@
 
   const STORAGE_KEY = "kokushi_scheduler_v1";
 
-  // QBオンライン「1周目問題のみ」A〜Z 全26科目（計2,430問）に完全一致
+  // ▼ 2027年版 QBオンライン A〜Z 全26科目
+  //   A 消化管はいただいた実数値（全291問・残り23問＝実施済268問）を設定済み。
+  //   他科目は画面の「一括設定（全数・残り）」からまとめて入力・保存できます。
   const DEFAULT_SUBJECTS = [
-    { id: "A", name: "A 消化管", total: 130, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "B", name: "B 肝・胆・膵", total: 110, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "C", name: "C 循環器", total: 144, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "D", name: "D 内分泌・代謝", total: 128, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "E", name: "E 腎・泌尿器", total: 107, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "F", name: "F 免疫・膠原病", total: 73, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "G", name: "G 血液", total: 99, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "H", name: "H 感染症", total: 106, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "I", name: "I 呼吸器", total: 115, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "J", name: "J 神経", total: 120, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "K", name: "K 中毒", total: 23, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "L", name: "L 救急", total: 69, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "M", name: "M 麻酔科", total: 26, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "N", name: "N 医学総論", total: 63, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "O", name: "O 小児科", total: 170, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "P", name: "P 産科", total: 82, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "Q", name: "Q 婦人科", total: 70, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "R", name: "R 眼科", total: 54, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "S", name: "S 耳鼻咽喉科", total: 57, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "T", name: "T 整形外科", total: 76, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "U", name: "U 精神科", total: 69, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "V", name: "V 皮膚科", total: 58, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "W", name: "W 泌尿器科", total: 32, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "X", name: "X 放射線科", total: 34, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "Y", name: "Y 公衆衛生", total: 149, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "Z", name: "Z 必修", total: 266, blue: 0, red: 0, currentLap: 1, targetLaps: 1 }
+    { id: "A", name: "A 消化管", total: 291, solved: 268, currentLap: 1, targetLaps: 1 },
+    { id: "B", name: "B 肝・胆・膵", total: 200, solved: 0, currentLap: 1, targetLaps: 1 },
+    { id: "C", name: "C 循環器", total: 250, solved: 0, currentLap: 1, targetLaps: 1 },
+    { id: "D", name: "D 内分泌・代謝", total: 200, solved: 0, currentLap: 1, targetLaps: 1 },
+    { id: "E", name: "E 腎・泌尿器", total: 180, solved: 0, currentLap: 1, targetLaps: 1 },
+    { id: "F", name: "F 免疫・膠原病", total: 130, solved: 0, currentLap: 1, targetLaps: 1 },
+    { id: "G", name: "G 血液", total: 160, solved: 0, currentLap: 1, targetLaps: 1 },
+    { id: "H", name: "H 感染症", total: 160, solved: 0, currentLap: 1, targetLaps: 1 },
+    { id: "I", name: "I 呼吸器", total: 200, solved: 0, currentLap: 1, targetLaps: 1 },
+    { id: "J", name: "J 神経", total: 200, solved: 0, currentLap: 1, targetLaps: 1 },
+    { id: "K", name: "K 中毒", total: 50, solved: 0, currentLap: 1, targetLaps: 1 },
+    { id: "L", name: "L 救急", total: 120, solved: 0, currentLap: 1, targetLaps: 1 },
+    { id: "M", name: "M 麻酔科", total: 60, solved: 0, currentLap: 1, targetLaps: 1 },
+    { id: "N", name: "N 医学総論", total: 120, solved: 0, currentLap: 1, targetLaps: 1 },
+    { id: "O", name: "O 小児科", total: 250, solved: 0, currentLap: 1, targetLaps: 1 },
+    { id: "P", name: "P 産科", total: 150, solved: 0, currentLap: 1, targetLaps: 1 },
+    { id: "Q", name: "Q 婦人科", total: 130, solved: 0, currentLap: 1, targetLaps: 1 },
+    { id: "R", name: "R 眼科", total: 100, solved: 0, currentLap: 1, targetLaps: 1 },
+    { id: "S", name: "S 耳鼻咽喉科", total: 100, solved: 0, currentLap: 1, targetLaps: 1 },
+    { id: "T", name: "T 整形外科", total: 130, solved: 0, currentLap: 1, targetLaps: 1 },
+    { id: "U", name: "U 精神科", total: 120, solved: 0, currentLap: 1, targetLaps: 1 },
+    { id: "V", name: "V 皮膚科", total: 100, solved: 0, currentLap: 1, targetLaps: 1 },
+    { id: "W", name: "W 泌尿器科", total: 70, solved: 0, currentLap: 1, targetLaps: 1 },
+    { id: "X", name: "X 放射線科", total: 70, solved: 0, currentLap: 1, targetLaps: 1 },
+    { id: "Y", name: "Y 公衆衛生", total: 250, solved: 0, currentLap: 1, targetLaps: 1 },
+    { id: "Z", name: "Z 必修", total: 400, solved: 0, currentLap: 1, targetLaps: 1 }
   ];
 
-  // アルファベット抜きの表記ゆれ対応（厳密一致用）
   const SUBJECT_ALIASES = {
     A: ["消化管"],
     B: ["肝・胆・膵", "肝胆膵"],
@@ -65,7 +66,7 @@
 
   function createDefaultState() {
     return {
-      version: 2,
+      version: 3,
       updatedAt: new Date().toISOString(),
       kokushi: {
         targets: {
@@ -95,7 +96,7 @@
   let overallChart = null;
   let currentSort = "default";
 
-  // ==================== 永続化・旧データ移行・URL同期 ====================
+  // ==================== 永続化・旧データ互換・URL同期 ====================
 
   function loadState() {
     try {
@@ -116,24 +117,42 @@
 
   function normalizeSubject(s, idx = 0) {
     const total = clampInt(s.total, 1, 99999, 100);
-    const hasBlueRed = s.blue !== undefined || s.red !== undefined;
-    let blue = hasBlueRed
-      ? clampInt(s.blue, 0, total, 0)
-      : clampInt(s.solved, 0, total, 0);
-    let red = hasBlueRed ? clampInt(s.red, 0, total, 0) : 0;
+    let solved = 0;
 
-    if (blue + red > total) {
-      red = Math.max(0, total - blue);
+    if (s.solved !== undefined && Number.isFinite(Number(s.solved))) {
+      solved = clampInt(s.solved, 0, total, 0);
+    } else if (s.remaining !== undefined && Number.isFinite(Number(s.remaining))) {
+      solved = clampInt(total - Number(s.remaining), 0, total, 0);
+    } else if (s.blue !== undefined || s.red !== undefined) {
+      // 旧v2(青・赤)データからの自動移行
+      solved = clampInt((Number(s.blue) || 0) + (Number(s.red) || 0), 0, total, 0);
     }
 
     return {
       id: s.id || `sub_${idx}`,
       name: String(s.name || `科目${idx + 1}`),
       total,
-      blue,
-      red,
+      solved,
       currentLap: clampInt(s.currentLap, 1, 99, 1),
       targetLaps: clampInt(s.targetLaps, 1, 99, 1)
+    };
+  }
+
+  function normalizeLog(lg, idx = 0) {
+    let delta = 0;
+    if (lg.delta !== undefined) {
+      delta = clampInt(lg.delta, 0, 9999, 0);
+    } else if (lg.blueDelta !== undefined || lg.redDelta !== undefined) {
+      delta = clampInt(Math.max(0, Number(lg.blueDelta) || 0) + Math.max(0, Number(lg.redDelta) || 0), 0, 9999, 0);
+    }
+    return {
+      id: lg.id || `lg_${Date.now()}_${idx}`,
+      date: String(lg.date || getLocalDateStr()),
+      timestamp: lg.timestamp || new Date().toISOString(),
+      subjectId: String(lg.subjectId || ""),
+      subjectName: String(lg.subjectName || "科目"),
+      delta,
+      note: String(lg.note || "")
     };
   }
 
@@ -142,7 +161,7 @@
     if (!input || typeof input !== "object") return base;
     const k = input.kokushi || {};
     return {
-      version: 2,
+      version: 3,
       updatedAt: input.updatedAt || new Date().toISOString(),
       kokushi: {
         targets: {
@@ -167,19 +186,7 @@
           Array.isArray(k.subjects) && k.subjects.length > 0
             ? k.subjects.map((s, i) => normalizeSubject(s, i))
             : base.kokushi.subjects,
-        logs: Array.isArray(k.logs)
-          ? k.logs.slice(0, 150).map((lg, i) => ({
-              id: lg.id || `lg_${Date.now()}_${i}`,
-              date: String(lg.date || getLocalDateStr()),
-              timestamp: lg.timestamp || new Date().toISOString(),
-              subjectId: String(lg.subjectId || ""),
-              subjectName: String(lg.subjectName || "科目"),
-              mode: lg.mode === "review" ? "review" : "new",
-              blueDelta: clampInt(lg.blueDelta, -9999, 9999, 0),
-              redDelta: clampInt(lg.redDelta, -9999, 9999, 0),
-              note: String(lg.note || "")
-            }))
-          : []
+        logs: Array.isArray(k.logs) ? k.logs.slice(0, 150).map((lg, i) => normalizeLog(lg, i)) : []
       },
       otherProjects: {
         memo: typeof input.otherProjects?.memo === "string" ? input.otherProjects.memo : ""
@@ -190,20 +197,12 @@
   function encodeStateForUrl(st) {
     const k = st.kokushi;
     const compact = {
-      v: 2,
+      v: 3,
       t: [k.targets.examName, k.targets.examDate, k.targets.shortGoalTitle, k.targets.shortGoalDate],
       m: k.mockExams.map((x) => [x.name, x.date]),
       l: [k.lecture.title, k.lecture.completed, k.lecture.total],
-      s: k.subjects.map((x) => [x.id, x.name, x.total, x.blue, x.red, x.currentLap, x.targetLaps]),
-      g: k.logs.slice(0, 10).map((x) => [
-        x.date,
-        x.subjectId,
-        x.subjectName,
-        x.mode === "review" ? 1 : 0,
-        x.blueDelta,
-        x.redDelta,
-        x.note
-      ]),
+      s: k.subjects.map((x) => [x.id, x.name, x.total, x.solved, x.currentLap, x.targetLaps]),
+      g: k.logs.slice(0, 10).map((x) => [x.date, x.subjectId, x.subjectName, x.delta, x.note]),
       o: st.otherProjects.memo || ""
     };
     const compressed = LZString.compressToEncodedURIComponent(JSON.stringify(compact));
@@ -216,26 +215,25 @@
     if (!jsonStr) throw new Error("データの展開に失敗しました");
     const c = JSON.parse(jsonStr);
 
-    const isV2 = c.v >= 2;
-    const subjects = (c.s || []).map((x) =>
-      isV2
-        ? { id: x[0], name: x[1], total: x[2], blue: x[3], red: x[4], currentLap: x[5], targetLaps: x[6] }
-        : { id: x[0], name: x[1], total: x[2], solved: x[3], currentLap: x[4], targetLaps: x[5] }
+    let subjects = [];
+    if (c.v === 2) {
+      subjects = (c.s || []).map((x) => ({
+        id: x[0], name: x[1], total: x[2], solved: (x[3] || 0) + (x[4] || 0), currentLap: x[5], targetLaps: x[6]
+      }));
+    } else {
+      subjects = (c.s || []).map((x) => ({
+        id: x[0], name: x[1], total: x[2], solved: x[3], currentLap: x[4], targetLaps: x[5]
+      }));
+    }
+
+    const logs = (c.g || []).map((x, i) =>
+      c.v === 3
+        ? { id: `sync_lg_${Date.now()}_${i}`, date: x[0], subjectId: x[1], subjectName: x[2], delta: x[3], note: x[4] || "" }
+        : { id: `sync_lg_${Date.now()}_${i}`, date: x[0], subjectId: x[1], subjectName: x[2], delta: Math.max(0, x[4] || 0) + Math.max(0, x[5] || 0), note: x[6] || "" }
     );
-    const logs = (c.g || []).map((x, i) => ({
-      id: `sync_lg_${Date.now()}_${i}`,
-      date: x[0],
-      timestamp: new Date().toISOString(),
-      subjectId: x[1],
-      subjectName: x[2],
-      mode: x[3] === 1 ? "review" : "new",
-      blueDelta: x[4],
-      redDelta: x[5],
-      note: x[6] || ""
-    }));
 
     return normalizeState({
-      version: 2,
+      version: 3,
       updatedAt: new Date().toISOString(),
       kokushi: {
         targets: {
@@ -299,89 +297,58 @@
 
   function calcSubjectProgress(sub) {
     const total = Math.max(1, sub.total);
-    const blue = Math.min(total, Math.max(0, sub.blue));
-    const red = Math.min(total - blue, Math.max(0, sub.red));
-    const attempted = blue + red;
-    const gray = Math.max(0, total - attempted);
+    const solved = Math.min(total, Math.max(0, sub.solved));
+    const remainingInLap = Math.max(0, total - solved);
 
     const targetTotal = total * Math.max(1, sub.targetLaps);
-    const cumulativeAttempted = Math.min(
-      targetTotal,
-      (Math.max(1, sub.currentLap) - 1) * total + attempted
-    );
-    const remaining = Math.max(0, targetTotal - cumulativeAttempted);
+    const cumulativeSolved = Math.min(targetTotal, (Math.max(1, sub.currentLap) - 1) * total + solved);
+    const remainingTotal = Math.max(0, targetTotal - cumulativeSolved);
 
-    const bluePct = (blue / total) * 100;
-    const redPct = (red / total) * 100;
-    const attemptRate = (attempted / total) * 100;
-    const accuracy = attempted > 0 ? (blue / attempted) * 100 : null;
+    const lapRate = (solved / total) * 100;
+    const isDone = remainingTotal === 0;
 
     return {
       total,
-      blue,
-      red,
-      gray,
-      attempted,
+      solved,
+      remainingInLap,
       targetTotal,
-      cumulativeAttempted,
-      remaining,
-      bluePct,
-      redPct,
-      attemptRate,
-      accuracy
+      cumulativeSolved,
+      remainingTotal,
+      lapRate,
+      isDone
     };
   }
 
   function calcOverallStats() {
-    let totalBlue = 0;
-    let totalRed = 0;
-    let totalGray = 0;
-    let totalCurrentLap = 0;
     let targetTotal = 0;
-    let cumulativeAttempted = 0;
-    let remaining = 0;
+    let cumulativeSolved = 0;
+    let remainingTotal = 0;
+    let completedSubjects = 0;
 
     for (const sub of state.kokushi.subjects) {
       const p = calcSubjectProgress(sub);
-      totalBlue += p.blue;
-      totalRed += p.red;
-      totalGray += p.gray;
-      totalCurrentLap += p.total;
       targetTotal += p.targetTotal;
-      cumulativeAttempted += p.cumulativeAttempted;
-      remaining += p.remaining;
+      cumulativeSolved += p.cumulativeSolved;
+      remainingTotal += p.remainingTotal;
+      if (p.isDone) completedSubjects++;
     }
 
-    const totalAttempted = totalBlue + totalRed;
-    const attemptRate = targetTotal > 0 ? (cumulativeAttempted / targetTotal) * 100 : 0;
-    const accuracy = totalAttempted > 0 ? (totalBlue / totalAttempted) * 100 : null;
-
+    const rate = targetTotal > 0 ? (cumulativeSolved / targetTotal) * 100 : 0;
     return {
-      totalBlue,
-      totalRed,
-      totalGray,
-      totalCurrentLap,
-      totalAttempted,
       targetTotal,
-      cumulativeAttempted,
-      remaining,
-      attemptRate,
-      accuracy
+      cumulativeSolved,
+      remainingTotal,
+      completedSubjects,
+      subjectCount: state.kokushi.subjects.length,
+      rate
     };
   }
 
   function calcTodayReportedCount() {
     const today = getLocalDateStr();
-    let count = 0;
-    for (const lg of state.kokushi.logs) {
-      if (lg.date !== today) continue;
-      if (lg.mode === "new") {
-        count += Math.max(0, lg.blueDelta) + Math.max(0, lg.redDelta);
-      } else {
-        count += Math.max(0, lg.blueDelta);
-      }
-    }
-    return count;
+    return state.kokushi.logs
+      .filter((lg) => lg.date === today)
+      .reduce((sum, lg) => sum + Math.max(0, lg.delta || 0), 0);
   }
 
   // ==================== 描画 ====================
@@ -427,10 +394,9 @@
     document.getElementById("shortDaysLeft").textContent = shortDays >= 0 ? shortDays : 0;
     document.getElementById("shortDateText").textContent = targets.shortGoalDate;
 
-    const dailyQuota = shortDays > 0 ? Math.ceil(stats.remaining / shortDays) : stats.remaining;
+    const dailyQuota = shortDays > 0 ? Math.ceil(stats.remainingTotal / shortDays) : stats.remainingTotal;
     document.getElementById("dailyQuota").textContent = dailyQuota.toLocaleString();
-    document.getElementById("remainingTotalText").textContent =
-      `未実施/目標残 ${stats.remaining.toLocaleString()} 問`;
+    document.getElementById("remainingTotalText").textContent = `残り ${stats.remainingTotal.toLocaleString()} 問`;
 
     const todayDone = calcTodayReportedCount();
     const todayPct = dailyQuota > 0 ? Math.min(100, (todayDone / dailyQuota) * 100) : 100;
@@ -439,23 +405,21 @@
     document.getElementById("todayProgressPct").textContent = `${Math.round(todayPct)}%`;
     document.getElementById("todayProgressBar").style.width = `${todayPct}%`;
 
-    document.getElementById("chartCenterPct").textContent = `${Math.round(stats.attemptRate)}%`;
-    document.getElementById("totalBlueText").textContent = `${stats.totalBlue.toLocaleString()} 問`;
-    document.getElementById("totalRedText").textContent = `${stats.totalRed.toLocaleString()} 問`;
-    document.getElementById("totalGrayText").textContent = `${stats.totalGray.toLocaleString()} 問`;
-    document.getElementById("overallAttemptRateText").textContent = `${stats.attemptRate.toFixed(1)}%`;
-    document.getElementById("overallAccuracyText").textContent =
-      stats.accuracy !== null ? `${stats.accuracy.toFixed(1)}%` : "--%";
+    document.getElementById("chartCenterPct").textContent = `${stats.rate.toFixed(1)}%`;
+    document.getElementById("totalSolvedText").textContent = `${stats.cumulativeSolved.toLocaleString()} 問`;
+    document.getElementById("totalRemainText").textContent = `${stats.remainingTotal.toLocaleString()} 問`;
     document.getElementById("totalTargetText").textContent = `${stats.targetTotal.toLocaleString()} 問`;
+    document.getElementById("completedSubjectsText").textContent =
+      `${stats.completedSubjects} / ${stats.subjectCount}`;
 
-    renderOverallChart(stats.totalBlue, stats.totalRed, stats.totalGray);
+    renderOverallChart(stats.cumulativeSolved, stats.remainingTotal);
   }
 
-  function renderOverallChart(blue, red, gray) {
+  function renderOverallChart(solved, remain) {
     const ctx = document.getElementById("overallChart");
     if (!ctx || typeof Chart === "undefined") return;
 
-    const dataValues = blue === 0 && red === 0 && gray === 0 ? [0, 0, 1] : [blue, red, gray];
+    const dataValues = solved === 0 && remain === 0 ? [0, 1] : [solved, remain];
     if (overallChart) {
       overallChart.data.datasets[0].data = dataValues;
       overallChart.update();
@@ -465,17 +429,17 @@
     overallChart = new Chart(ctx, {
       type: "doughnut",
       data: {
-        labels: ["青（正解）", "赤（不正解）", "灰（未実施）"],
+        labels: ["実施済", "残り"],
         datasets: [
           {
             data: dataValues,
-            backgroundColor: ["#2563eb", "#ef4444", "#e2e8f0"],
+            backgroundColor: ["#0f766e", "#e2e8f0"],
             borderWidth: 0
           }
         ]
       },
       options: {
-        cutout: "72%",
+        cutout: "74%",
         responsive: true,
         maintainAspectRatio: true,
         plugins: {
@@ -526,72 +490,54 @@
       p: calcSubjectProgress(sub)
     }));
 
-    if (currentSort === "rateAsc") {
-      items.sort((a, b) => a.p.attemptRate - b.p.attemptRate);
+    if (currentSort === "remainDesc") {
+      items.sort((a, b) => b.p.remainingInLap - a.p.remainingInLap);
+    } else if (currentSort === "remainAsc") {
+      items.sort((a, b) => a.p.remainingInLap - b.p.remainingInLap);
+    } else if (currentSort === "rateAsc") {
+      items.sort((a, b) => a.p.lapRate - b.p.lapRate);
     } else if (currentSort === "rateDesc") {
-      items.sort((a, b) => b.p.attemptRate - a.p.attemptRate);
-    } else if (currentSort === "redDesc") {
-      items.sort((a, b) => b.p.red - a.p.red);
-    } else if (currentSort === "remainDesc") {
-      items.sort((a, b) => b.p.gray - a.p.gray);
+      items.sort((a, b) => b.p.lapRate - a.p.lapRate);
     }
 
     container.innerHTML = items
       .map(({ sub, p }) => {
-        const accLabel = p.accuracy !== null ? `正答 ${p.accuracy.toFixed(0)}%` : "未着手";
         return `
-          <div class="subject-row" data-subject-id="${escapeHtml(sub.id)}">
+          <div class="subject-row ${p.isDone ? "is-done" : ""}" data-subject-id="${escapeHtml(sub.id)}">
             <div class="subject-top">
               <div class="subject-name-wrap">
                 <span class="subject-name">${escapeHtml(sub.name)}</span>
                 <span class="lap-pill">${sub.currentLap}周目 / 目標${sub.targetLaps}周</span>
-                <span class="lap-pill">${accLabel}</span>
+                ${p.isDone ? `<span class="done-pill">完了</span>` : ""}
               </div>
               <div class="subject-numbers">
-                <span class="chip-blue">青 ${p.blue}</span>
-                <span class="chip-red">赤 ${p.red}</span>
-                <span class="chip-gray">灰 ${p.gray} / 全${p.total}</span>
-                <span class="subject-pct">${p.attemptRate.toFixed(0)}%</span>
+                <span>実施 ${p.solved} / ${p.total}問</span>
+                <span class="remain-highlight">残り ${p.remainingInLap}問</span>
+                <span class="subject-pct">${p.lapRate.toFixed(0)}%</span>
               </div>
             </div>
 
-            <div class="progress-track" title="青: ${p.blue}問 / 赤: ${p.red}問 / 灰: ${p.gray}問">
-              <div class="progress-fill fill-blue" style="width: ${p.bluePct.toFixed(2)}%"></div>
-              <div class="progress-fill fill-red" style="width: ${p.redPct.toFixed(2)}%"></div>
+            <div class="progress-track">
+              <div class="progress-fill ${p.isDone ? "done" : ""}" style="width: ${Math.min(100, p.lapRate).toFixed(2)}%"></div>
             </div>
 
             <div class="subject-controls">
-              <div class="inline-edit-group">
-                <label class="inline-field text-blue">
-                  青
-                  <input
-                    type="number"
-                    min="0"
-                    max="${p.total}"
-                    value="${p.blue}"
-                    class="inline-num-input"
-                    data-inline-color="blue"
-                    data-subject-id="${escapeHtml(sub.id)}"
-                    aria-label="${escapeHtml(sub.name)}の青（正解）数"
-                  />
-                </label>
-                <label class="inline-field text-red">
-                  赤
-                  <input
-                    type="number"
-                    min="0"
-                    max="${p.total}"
-                    value="${p.red}"
-                    class="inline-num-input"
-                    data-inline-color="red"
-                    data-subject-id="${escapeHtml(sub.id)}"
-                    aria-label="${escapeHtml(sub.name)}の赤（不正解）数"
-                  />
-                </label>
-              </div>
+              <label class="inline-remain-edit">
+                残り問題数を直接調整:
+                <input
+                  type="number"
+                  min="0"
+                  max="${p.total}"
+                  value="${p.remainingInLap}"
+                  class="inline-num-input"
+                  data-inline-remain="${escapeHtml(sub.id)}"
+                  aria-label="${escapeHtml(sub.name)}の残り問題数"
+                />
+                <span>/ 全${p.total}問</span>
+              </label>
               <div class="subject-actions">
-                <button class="btn btn-accent btn-xs" data-report-subject="${escapeHtml(sub.id)}" type="button">+ 報告</button>
-                <button class="btn btn-outline btn-xs" data-edit-subject="${escapeHtml(sub.id)}" type="button">詳細編集</button>
+                <button class="btn btn-primary btn-xs" data-report-subject="${escapeHtml(sub.id)}" type="button">+ 報告</button>
+                <button class="btn btn-outline btn-xs" data-edit-subject="${escapeHtml(sub.id)}" type="button">詳細</button>
               </div>
             </div>
           </div>
@@ -612,29 +558,19 @@
 
     container.innerHTML = logs
       .slice(0, 15)
-      .map((lg) => {
-        const isReview = lg.mode === "review";
-        const badge = isReview
-          ? `<span class="badge-mode-review">復習クリア</span>`
-          : `<span class="badge-mode-new">新規演習</span>`;
-        const summary = isReview
-          ? `赤→青 <strong class="text-blue">+${lg.blueDelta}問</strong>`
-          : `<span class="text-blue">青 +${lg.blueDelta}</span> / <span class="text-red">赤 +${lg.redDelta}</span>`;
-        return `
-          <div class="log-item">
-            <div class="log-main">
-              <div class="log-head">
-                <span class="log-date">${escapeHtml(lg.date)}</span>
-                ${badge}
-                <strong>${escapeHtml(lg.subjectName)}</strong>
-                <span>${summary}</span>
-              </div>
-              ${lg.note ? `<div class="log-note">${escapeHtml(lg.note)}</div>` : ""}
+      .map((lg) => `
+        <div class="log-item">
+          <div>
+            <div class="log-head">
+              <span class="log-date">${escapeHtml(lg.date)}</span>
+              <strong>${escapeHtml(lg.subjectName)}</strong>
+              <span class="log-delta">+${lg.delta}問 実施</span>
             </div>
-            <button class="btn btn-outline btn-xs" data-undo-log="${escapeHtml(lg.id)}" type="button">取消</button>
+            ${lg.note ? `<div class="log-note">${escapeHtml(lg.note)}</div>` : ""}
           </div>
-        `;
-      })
+          <button class="btn btn-outline btn-xs" data-undo-log="${escapeHtml(lg.id)}" type="button">取消</button>
+        </div>
+      `)
       .join("");
   }
 
@@ -652,26 +588,24 @@
   function openReportModal(preselectSubjectId = null) {
     const select = document.getElementById("reportSubjectSelect");
     select.innerHTML = state.kokushi.subjects
-      .map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`)
+      .map((s) => {
+        const remain = Math.max(0, s.total - s.solved);
+        return `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}（残り ${remain}問）</option>`;
+      })
       .join("");
 
     if (preselectSubjectId) {
       select.value = preselectSubjectId;
+    } else {
+      // 未完了の先頭科目を自動選択
+      const firstIncomplete = state.kokushi.subjects.find((s) => s.solved < s.total);
+      if (firstIncomplete) select.value = firstIncomplete.id;
     }
 
-    document.querySelector('input[name="reportMode"][value="new"]').checked = true;
-    toggleReportModeUI("new");
-    document.getElementById("reportNewBlue").value = "0";
-    document.getElementById("reportNewRed").value = "0";
-    document.getElementById("reportReviewCleared").value = "0";
+    document.getElementById("reportCountInput").value = "10";
     document.getElementById("reportNote").value = "";
     updateReportSubjectHint();
     openModal("reportModal");
-  }
-
-  function toggleReportModeUI(mode) {
-    document.getElementById("reportModeNewFields").style.display = mode === "new" ? "grid" : "none";
-    document.getElementById("reportModeReviewFields").style.display = mode === "review" ? "block" : "none";
   }
 
   function updateReportSubjectHint() {
@@ -683,7 +617,7 @@
       return;
     }
     const p = calcSubjectProgress(sub);
-    hint.textContent = `現在: 青 ${p.blue}問 ／ 赤 ${p.red}問 ／ 灰（未実施）${p.gray}問（全${p.total}問）`;
+    hint.textContent = `現在: 実施済 ${p.solved}問 ／ 残り ${p.remainingInLap}問（全${p.total}問）`;
   }
 
   function submitReport(e) {
@@ -692,51 +626,29 @@
     const sub = state.kokushi.subjects.find((s) => s.id === subjectId);
     if (!sub) return;
 
-    const mode = document.querySelector('input[name="reportMode"]:checked')?.value || "new";
-    const note = document.getElementById("reportNote").value.trim();
-
-    let blueDelta = 0;
-    let redDelta = 0;
-
-    if (mode === "new") {
-      const addBlue = clampInt(document.getElementById("reportNewBlue").value, 0, 9999, 0);
-      const addRed = clampInt(document.getElementById("reportNewRed").value, 0, 9999, 0);
-      if (addBlue + addRed === 0) {
-        showToast("1問以上を入力してください");
-        return;
-      }
-      const prevBlue = sub.blue;
-      const prevRed = sub.red;
-      sub.blue = Math.min(sub.total, sub.blue + addBlue);
-      sub.red = Math.min(sub.total - sub.blue, sub.red + addRed);
-      blueDelta = sub.blue - prevBlue;
-      redDelta = sub.red - prevRed;
-    } else {
-      const cleared = clampInt(document.getElementById("reportReviewCleared").value, 0, 9999, 0);
-      if (cleared === 0) {
-        showToast("1問以上を入力してください");
-        return;
-      }
-      const actualCleared = Math.min(sub.red, cleared);
-      if (actualCleared === 0) {
-        showToast("この科目には復習対象の赤問題がありません");
-        return;
-      }
-      sub.red -= actualCleared;
-      sub.blue = Math.min(sub.total - sub.red, sub.blue + actualCleared);
-      blueDelta = actualCleared;
-      redDelta = -actualCleared;
+    const addCount = clampInt(document.getElementById("reportCountInput").value, 1, 9999, 0);
+    if (addCount <= 0) {
+      showToast("1問以上を入力してください");
+      return;
     }
 
+    const remainBefore = Math.max(0, sub.total - sub.solved);
+    if (remainBefore === 0) {
+      showToast(`${sub.name} はすでに現在周回が完了しています`);
+      return;
+    }
+
+    const actualDelta = Math.min(remainBefore, addCount);
+    sub.solved += actualDelta;
+
+    const note = document.getElementById("reportNote").value.trim();
     state.kokushi.logs.unshift({
       id: `lg_${Date.now()}`,
       date: getLocalDateStr(),
       timestamp: new Date().toISOString(),
       subjectId: sub.id,
       subjectName: sub.name,
-      mode,
-      blueDelta,
-      redDelta,
+      delta: actualDelta,
       note
     });
     if (state.kokushi.logs.length > 150) {
@@ -746,20 +658,19 @@
     saveState();
     renderAll();
     closeModal("reportModal");
-    showToast(`${sub.name} の実施報告を反映しました`);
+    showToast(`${sub.name} に +${actualDelta}問 を反映しました`);
   }
 
   function undoLog(logId) {
     const idx = state.kokushi.logs.findIndex((l) => l.id === logId);
     if (idx < 0) return;
     const lg = state.kokushi.logs[idx];
-    if (!window.confirm(`「${lg.subjectName}」の報告を取り消し、科目数値も元に戻しますか？`)) {
+    if (!window.confirm(`「${lg.subjectName} +${lg.delta}問」の報告を取り消しますか？`)) {
       return;
     }
     const sub = state.kokushi.subjects.find((s) => s.id === lg.subjectId);
     if (sub) {
-      sub.blue = clampInt(sub.blue - lg.blueDelta, 0, sub.total, sub.blue);
-      sub.red = clampInt(sub.red - lg.redDelta, 0, sub.total - sub.blue, sub.red);
+      sub.solved = Math.max(0, sub.solved - lg.delta);
     }
     state.kokushi.logs.splice(idx, 1);
     saveState();
@@ -767,35 +678,69 @@
     showToast("報告を取り消しました");
   }
 
-  // ==================== mediLink JSON一括取込（A〜Z 26科目・青赤灰対応） ====================
+  // ==================== 全科目 一括初期設定モーダル ====================
 
-  function getGeminiExtractionPrompt() {
-    const names = state.kokushi.subjects.map((s) => s.name).join("、");
-    return [
-      "添付したmediLink（QBオンライン）の進捗画面スクリーンショット（複数枚）から、科目ごとの「青（〇 正解）」「赤（× 不正解）」「灰（- 未実施）」「総問題数（青+赤+灰）」を読み取り、JSON配列形式のみを出力してください（余計な説明文は不要です）。",
-      "",
-      "※スクリーンショットは複数枚にわたっています。スクロールで重複している科目は1つにまとめて出力してください。",
-      "※科目名はスクリーンショット上の表記（A 消化管 などアルファベット付き）をそのまま出力してください。",
-      `対象科目名リスト: ${names}`,
-      "",
-      "出力フォーマット例:",
-      "[",
-      '  {"name": "A 消化管", "blue": 116, "red": 14, "gray": 0, "total": 130},',
-      '  {"name": "B 肝・胆・膵", "blue": 100, "red": 10, "gray": 0, "total": 110}',
-      "]"
-    ].join("\n");
+  function openBulkEditModal() {
+    const tbody = document.getElementById("bulkEditTableBody");
+    tbody.innerHTML = state.kokushi.subjects
+      .map((sub) => {
+        const remain = Math.max(0, sub.total - sub.solved);
+        return `
+          <tr data-bulk-id="${escapeHtml(sub.id)}">
+            <td><strong>${escapeHtml(sub.name)}</strong></td>
+            <td>
+              <input type="number" min="1" class="bulk-total-input" value="${sub.total}" aria-label="${escapeHtml(sub.name)}の全問題数" />
+            </td>
+            <td>
+              <input type="number" min="0" class="bulk-remain-input" value="${remain}" aria-label="${escapeHtml(sub.name)}の残り問題数" />
+            </td>
+            <td class="bulk-solved-cell">${sub.solved} 問</td>
+          </tr>
+        `;
+      })
+      .join("");
+
+    openModal("bulkEditModal");
   }
+
+  function handleBulkInputPreview(e) {
+    const row = e.target.closest("tr[data-bulk-id]");
+    if (!row) return;
+    const total = Math.max(1, Number(row.querySelector(".bulk-total-input").value) || 1);
+    const remain = Math.max(0, Number(row.querySelector(".bulk-remain-input").value) || 0);
+    const solved = Math.max(0, total - remain);
+    row.querySelector(".bulk-solved-cell").textContent = `${solved} 問`;
+  }
+
+  function submitBulkEdit(e) {
+    e.preventDefault();
+    const rows = document.querySelectorAll("#bulkEditTableBody tr[data-bulk-id]");
+    rows.forEach((row) => {
+      const id = row.dataset.bulkId;
+      const sub = state.kokushi.subjects.find((s) => s.id === id);
+      if (!sub) return;
+      const total = clampInt(row.querySelector(".bulk-total-input").value, 1, 99999, sub.total);
+      const remain = clampInt(row.querySelector(".bulk-remain-input").value, 0, total, 0);
+      sub.total = total;
+      sub.solved = Math.max(0, total - remain);
+    });
+
+    saveState();
+    renderAll();
+    closeModal("bulkEditModal");
+    showToast("全科目の問題数・残り問題数を一括保存しました");
+  }
+
+  // ==================== JSON貼付による一括更新 ====================
 
   function findSubjectByName(rawName) {
     const trimmed = String(rawName || "").trim();
     if (!trimmed) return null;
     const compact = trimmed.replace(/\s+/g, "");
 
-    // 1. 完全一致
     let match = state.kokushi.subjects.find((s) => s.name.replace(/\s+/g, "") === compact);
     if (match) return match;
 
-    // 2. 先頭アルファベット記号 (A〜Z) での厳密一致（E 腎・泌尿器 と W 泌尿器科 の衝突を防止）
     const codeMatch = trimmed.match(/^([A-Za-z])[\s ]/);
     if (codeMatch) {
       const code = codeMatch[1].toUpperCase();
@@ -803,23 +748,18 @@
       if (match) return match;
     }
 
-    // 3. 先頭アルファベットを除いた科目名での厳密一致・エイリアス一致
     const body = compact.replace(/^[A-Za-z]/, "");
     for (const sub of state.kokushi.subjects) {
       const subBody = sub.name.replace(/\s+/g, "").replace(/^[A-Za-z]/, "");
       if (subBody === body) return sub;
       const aliases = SUBJECT_ALIASES[sub.id] || [];
-      if (aliases.some((a) => a.replace(/\s+/g, "") === body)) {
-        return sub;
-      }
+      if (aliases.some((a) => a.replace(/\s+/g, "") === body)) return sub;
     }
-
     return null;
   }
 
-  function applyMedilinkJson() {
-    const raw = document.getElementById("medilinkJsonInput").value.trim();
-    const updateTotal = document.getElementById("updateTotalCheckbox").checked;
+  function applyBulkJson() {
+    const raw = document.getElementById("bulkJsonInput").value.trim();
     if (!raw) {
       showToast("JSONを貼り付けてください");
       return;
@@ -844,59 +784,38 @@
           unmatched.push(item.name || item.subject || "(不明)");
           continue;
         }
-
-        const hasBlue = Number.isFinite(Number(item.blue));
-        const hasRed = Number.isFinite(Number(item.red));
-        const hasGray = Number.isFinite(Number(item.gray));
-        const hasTotal = Number.isFinite(Number(item.total)) && Number(item.total) > 0;
-        const hasSolved = Number.isFinite(Number(item.solved));
-
-        if (updateTotal) {
-          if (hasTotal) {
-            sub.total = Math.round(Number(item.total));
-          } else if (hasBlue && hasRed && hasGray) {
-            const sum = Math.round(Number(item.blue) + Number(item.red) + Number(item.gray));
-            if (sum > 0) sub.total = sum;
-          }
+        if (Number.isFinite(Number(item.total)) && Number(item.total) > 0) {
+          sub.total = Math.round(Number(item.total));
         }
-
-        if (hasBlue || hasRed) {
-          const newBlue = hasBlue ? Math.max(0, Math.round(Number(item.blue))) : sub.blue;
-          const newRed = hasRed ? Math.max(0, Math.round(Number(item.red))) : sub.red;
-          sub.blue = Math.min(sub.total, newBlue);
-          sub.red = Math.min(sub.total - sub.blue, newRed);
-        } else if (hasSolved) {
-          sub.blue = Math.min(sub.total, Math.max(0, Math.round(Number(item.solved))));
-          sub.red = Math.min(sub.total - sub.blue, sub.red);
-        }
-
-        if (Number.isFinite(Number(item.currentLap)) && Number(item.currentLap) >= 1) {
-          sub.currentLap = Math.round(Number(item.currentLap));
+        if (Number.isFinite(Number(item.remaining)) && Number(item.remaining) >= 0) {
+          const rem = Math.min(sub.total, Math.round(Number(item.remaining)));
+          sub.solved = Math.max(0, sub.total - rem);
+        } else if (Number.isFinite(Number(item.solved)) && Number(item.solved) >= 0) {
+          sub.solved = Math.min(sub.total, Math.round(Number(item.solved)));
         }
         updatedCount++;
       }
 
       if (updatedCount === 0) {
-        alert("一致する科目が見つかりませんでした。旧15科目データが残っている場合は「JSON → データを初期化」で26科目に切り替えてから再度お試しください。");
+        alert("一致する科目が見つかりませんでした。");
         return;
       }
 
       saveState();
       renderAll();
-      closeModal("medilinkModal");
-      document.getElementById("medilinkJsonInput").value = "";
-
-      const msg =
+      closeModal("jsonImportModal");
+      document.getElementById("bulkJsonInput").value = "";
+      showToast(
         unmatched.length > 0
           ? `${updatedCount}科目を更新（未一致: ${unmatched.join(", ")}）`
-          : `${updatedCount}科目の青・赤・総数を一括更新しました`;
-      showToast(msg);
+          : `${updatedCount}科目を一括更新しました`
+      );
     } catch (e) {
       alert("JSONの解析に失敗しました。\n詳細: " + e.message);
     }
   }
 
-  // ==================== モーダル制御・汎用フォーム ====================
+  // ==================== モーダル制御・個別編集 ====================
 
   function openModal(id) {
     const el = document.getElementById(id);
@@ -942,29 +861,26 @@
   function openSubjectEditModal(subjectId = null) {
     const isNew = !subjectId;
     const sub = isNew
-      ? { id: `custom_${Date.now()}`, name: "", total: 200, blue: 0, red: 0, currentLap: 1, targetLaps: 1 }
+      ? { id: `custom_${Date.now()}`, name: "", total: 100, solved: 0, currentLap: 1, targetLaps: 1 }
       : state.kokushi.subjects.find((s) => s.id === subjectId);
     if (!sub) return;
 
-    document.getElementById("editModalTitle").textContent = isNew ? "科目を追加" : `${sub.name} を編集`;
+    const remain = Math.max(0, sub.total - sub.solved);
+    document.getElementById("editModalTitle").textContent = isNew ? "科目を追加" : `${sub.name} の詳細設定`;
     const form = document.getElementById("editModalForm");
     form.innerHTML = `
       <div class="form-group">
         <label>科目・臓器名</label>
         <input type="text" name="name" class="input" value="${escapeHtml(sub.name)}" required />
       </div>
-      <div class="form-group">
-        <label>総問題数</label>
-        <input type="number" name="total" min="1" class="input" value="${sub.total}" required />
-      </div>
       <div class="form-grid-2">
         <div class="form-group">
-          <label class="text-blue">青（正解）</label>
-          <input type="number" name="blue" min="0" class="input" value="${sub.blue}" required />
+          <label>全問題数</label>
+          <input type="number" name="total" min="1" class="input" value="${sub.total}" required />
         </div>
         <div class="form-group">
-          <label class="text-red">赤（不正解）</label>
-          <input type="number" name="red" min="0" class="input" value="${sub.red}" required />
+          <label>残り問題数</label>
+          <input type="number" name="remaining" min="0" class="input" value="${remain}" required />
         </div>
       </div>
       <div class="form-grid-2">
@@ -988,14 +904,12 @@
       e.preventDefault();
       const fd = new FormData(form);
       const total = clampInt(fd.get("total"), 1, 99999, 100);
-      const blue = clampInt(fd.get("blue"), 0, total, 0);
-      const red = clampInt(fd.get("red"), 0, total - blue, 0);
+      const remaining = clampInt(fd.get("remaining"), 0, total, 0);
       const updated = {
         id: sub.id,
         name: String(fd.get("name")).trim() || "無題科目",
         total,
-        blue,
-        red,
+        solved: Math.max(0, total - remaining),
         currentLap: clampInt(fd.get("currentLap"), 1, 20, 1),
         targetLaps: clampInt(fd.get("targetLaps"), 1, 20, 1)
       };
@@ -1116,6 +1030,7 @@
   // ==================== イベント初期化 ====================
 
   function bindEvents() {
+    // タブ切替
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const target = btn.dataset.tab;
@@ -1130,19 +1045,44 @@
       });
     });
 
+    // 実施報告
     document.getElementById("openReportModalBtn").addEventListener("click", () => openReportModal());
     document.getElementById("openReportModalBtn2").addEventListener("click", () => openReportModal());
     document.getElementById("reportSubjectSelect").addEventListener("change", updateReportSubjectHint);
-    document.querySelectorAll('input[name="reportMode"]').forEach((radio) => {
-      radio.addEventListener("change", (e) => toggleReportModeUI(e.target.value));
-    });
     document.getElementById("reportForm").addEventListener("submit", submitReport);
 
+    document.querySelectorAll("[data-add-report-count]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const input = document.getElementById("reportCountInput");
+        const cur = Number(input.value) || 0;
+        input.value = String(cur + Number(btn.dataset.addReportCount));
+      });
+    });
+
+    document.getElementById("fillRemainingBtn").addEventListener("click", () => {
+      const id = document.getElementById("reportSubjectSelect").value;
+      const sub = state.kokushi.subjects.find((s) => s.id === id);
+      if (!sub) return;
+      const remain = Math.max(0, sub.total - sub.solved);
+      document.getElementById("reportCountInput").value = String(Math.max(1, remain));
+    });
+
+    // 一括初期設定
+    document.getElementById("openBulkEditBtn").addEventListener("click", openBulkEditModal);
+    document.getElementById("bulkEditTableBody").addEventListener("input", handleBulkInputPreview);
+    document.getElementById("bulkEditForm").addEventListener("submit", submitBulkEdit);
+
+    // JSON貼付
+    document.getElementById("openJsonImportBtn").addEventListener("click", () => openModal("jsonImportModal"));
+    document.getElementById("applyBulkJsonBtn").addEventListener("click", applyBulkJson);
+
+    // 実施ログ取消
     document.getElementById("logList").addEventListener("click", (e) => {
       const logId = e.target.dataset.undoLog;
       if (logId) undoLog(logId);
     });
 
+    // ヘッダー
     document.getElementById("openQrModalBtn").addEventListener("click", openQrModal);
     document.getElementById("openBackupModalBtn").addEventListener("click", () => openModal("backupModal"));
     document.getElementById("openSettingsModalBtn").addEventListener("click", () => {
@@ -1167,6 +1107,7 @@
       closeModal("settingsModal");
     });
 
+    // 模試
     document.getElementById("addMockBtn").addEventListener("click", () => openMockEditModal());
     document.getElementById("mockList").addEventListener("click", (e) => {
       const editId = e.target.dataset.editMock;
@@ -1179,6 +1120,7 @@
       }
     });
 
+    // 講座コマ数
     document.getElementById("editLectureBtn").addEventListener("click", openLectureEditModal);
     document.getElementById("lecturePlusBtn").addEventListener("click", () => {
       const lec = state.kokushi.lecture;
@@ -1197,6 +1139,7 @@
       }
     });
 
+    // 科目リスト
     document.getElementById("subjectSortSelect").addEventListener("change", (e) => {
       currentSort = e.target.value;
       renderSubjects();
@@ -1205,19 +1148,12 @@
 
     const subjectList = document.getElementById("subjectList");
     subjectList.addEventListener("change", (e) => {
-      const color = e.target.dataset.inlineColor;
-      const id = e.target.dataset.subjectId;
-      if (!color || !id) return;
+      const id = e.target.dataset.inlineRemain;
+      if (!id) return;
       const sub = state.kokushi.subjects.find((s) => s.id === id);
       if (!sub) return;
-
-      if (color === "blue") {
-        sub.blue = clampInt(e.target.value, 0, sub.total, sub.blue);
-        if (sub.blue + sub.red > sub.total) sub.red = Math.max(0, sub.total - sub.blue);
-      } else if (color === "red") {
-        sub.red = clampInt(e.target.value, 0, sub.total, sub.red);
-        if (sub.blue + sub.red > sub.total) sub.blue = Math.max(0, sub.total - sub.red);
-      }
+      const remain = clampInt(e.target.value, 0, sub.total, Math.max(0, sub.total - sub.solved));
+      sub.solved = Math.max(0, sub.total - remain);
       saveState();
       renderCountdownsAndSummary();
       renderSubjects();
@@ -1233,18 +1169,13 @@
       if (editId) openSubjectEditModal(editId);
     });
 
-    document.getElementById("openMedilinkModalBtn").addEventListener("click", () => openModal("medilinkModal"));
-    document.getElementById("copyGeminiPromptBtn").addEventListener("click", async () => {
-      await copyText(getGeminiExtractionPrompt());
-      showToast("Gemini用プロンプト（A〜Z・複数枚対応）をコピーしました");
-    });
-    document.getElementById("applyMedilinkJsonBtn").addEventListener("click", applyMedilinkJson);
-
+    // QR同期URLコピー
     document.getElementById("copySyncUrlBtn").addEventListener("click", async () => {
       await copyText(document.getElementById("syncUrlInput").value);
       showToast("同期URLをコピーしました");
     });
 
+    // JSONエクスポート / インポート / リセット
     document.getElementById("exportJsonBtn").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
@@ -1282,9 +1213,10 @@
       saveState();
       renderAll();
       closeModal("backupModal");
-      showToast("A〜Z 26科目で初期化しました");
+      showToast("データを初期化しました");
     });
 
+    // 拡張枠メモ
     let memoTimer = null;
     document.getElementById("otherMemoInput").addEventListener("input", (e) => {
       state.otherProjects.memo = e.target.value;
@@ -1292,6 +1224,7 @@
       memoTimer = setTimeout(() => saveState(), 400);
     });
 
+    // モーダル閉じる
     document.addEventListener("click", (e) => {
       const closeTarget = e.target.dataset?.closeModal;
       if (closeTarget) closeModal(closeTarget);
