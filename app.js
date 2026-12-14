@@ -3,42 +3,64 @@
 
   const STORAGE_KEY = "kokushi_scheduler_v1";
 
-  // ▼ ここを書き換えると初期問題数を自分のQB環境に固定できます
-  //   （mediLink JSON一括取込でも全科目の total を一発で上書きできます）
+  // QBオンライン「1周目問題のみ」A〜Z 全26科目（計2,430問）に完全一致
   const DEFAULT_SUBJECTS = [
-    { id: "cardio", name: "循環器", total: 480, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "gi", name: "消化器", total: 680, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "resp", name: "呼吸器", total: 450, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "renal", name: "腎・泌尿器", total: 360, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "endo", name: "内分泌・代謝", total: 380, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "heme", name: "血液", total: 320, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "immune", name: "免疫・膠原病", total: 260, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "infect", name: "感染症", total: 260, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "neuro", name: "神経", total: 420, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "psych", name: "精神", total: 250, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "peds", name: "小児", total: 420, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "obgyn", name: "産婦", total: 460, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "minor", name: "マイナー科目", total: 850, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "pubhealth", name: "公衆衛生", total: 550, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
-    { id: "essential", name: "必修", total: 750, blue: 0, red: 0, currentLap: 1, targetLaps: 1 }
+    { id: "A", name: "A 消化管", total: 130, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
+    { id: "B", name: "B 肝・胆・膵", total: 110, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
+    { id: "C", name: "C 循環器", total: 144, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
+    { id: "D", name: "D 内分泌・代謝", total: 128, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
+    { id: "E", name: "E 腎・泌尿器", total: 107, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
+    { id: "F", name: "F 免疫・膠原病", total: 73, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
+    { id: "G", name: "G 血液", total: 99, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
+    { id: "H", name: "H 感染症", total: 106, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
+    { id: "I", name: "I 呼吸器", total: 115, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
+    { id: "J", name: "J 神経", total: 120, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
+    { id: "K", name: "K 中毒", total: 23, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
+    { id: "L", name: "L 救急", total: 69, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
+    { id: "M", name: "M 麻酔科", total: 26, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
+    { id: "N", name: "N 医学総論", total: 63, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
+    { id: "O", name: "O 小児科", total: 170, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
+    { id: "P", name: "P 産科", total: 82, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
+    { id: "Q", name: "Q 婦人科", total: 70, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
+    { id: "R", name: "R 眼科", total: 54, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
+    { id: "S", name: "S 耳鼻咽喉科", total: 57, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
+    { id: "T", name: "T 整形外科", total: 76, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
+    { id: "U", name: "U 精神科", total: 69, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
+    { id: "V", name: "V 皮膚科", total: 58, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
+    { id: "W", name: "W 泌尿器科", total: 32, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
+    { id: "X", name: "X 放射線科", total: 34, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
+    { id: "Y", name: "Y 公衆衛生", total: 149, blue: 0, red: 0, currentLap: 1, targetLaps: 1 },
+    { id: "Z", name: "Z 必修", total: 266, blue: 0, red: 0, currentLap: 1, targetLaps: 1 }
   ];
 
+  // アルファベット抜きの表記ゆれ対応（厳密一致用）
   const SUBJECT_ALIASES = {
-    cardio: ["循環器", "循環"],
-    gi: ["消化器", "消化管", "肝胆膵", "消化器・肝胆膵"],
-    resp: ["呼吸器", "呼吸"],
-    renal: ["腎・泌尿器", "腎臓", "泌尿器", "腎泌尿器"],
-    endo: ["内分泌・代謝", "内分泌", "代謝", "内分泌代謝"],
-    heme: ["血液", "血液内科"],
-    immune: ["免疫・膠原病", "膠原病", "免疫", "アレルギー"],
-    infect: ["感染症", "感染"],
-    neuro: ["神経", "脳神経", "神経内科"],
-    psych: ["精神", "精神科"],
-    peds: ["小児", "小児科"],
-    obgyn: ["産婦", "産婦人科", "産科", "婦人科", "産科・婦人科"],
-    minor: ["マイナー", "マイナー科目", "眼科", "耳鼻科", "整形", "皮膚", "救急", "麻酔"],
-    pubhealth: ["公衆衛生"],
-    essential: ["必修", "必修問題"]
+    A: ["消化管"],
+    B: ["肝・胆・膵", "肝胆膵"],
+    C: ["循環器"],
+    D: ["内分泌・代謝", "内分泌代謝"],
+    E: ["腎・泌尿器", "腎泌尿器", "腎臓"],
+    F: ["免疫・膠原病", "膠原病"],
+    G: ["血液"],
+    H: ["感染症"],
+    I: ["呼吸器"],
+    J: ["神経"],
+    K: ["中毒"],
+    L: ["救急"],
+    M: ["麻酔科", "麻酔"],
+    N: ["医学総論", "総論"],
+    O: ["小児科", "小児"],
+    P: ["産科"],
+    Q: ["婦人科"],
+    R: ["眼科"],
+    S: ["耳鼻咽喉科", "耳鼻科"],
+    T: ["整形外科", "整形"],
+    U: ["精神科", "精神"],
+    V: ["皮膚科", "皮膚"],
+    W: ["泌尿器科"],
+    X: ["放射線科", "放射線"],
+    Y: ["公衆衛生"],
+    Z: ["必修", "必修問題"]
   };
 
   function createDefaultState() {
@@ -94,7 +116,6 @@
 
   function normalizeSubject(s, idx = 0) {
     const total = clampInt(s.total, 1, 99999, 100);
-    // v1(solvedのみ)からの自動マイグレーション対応
     const hasBlueRed = s.blue !== undefined || s.red !== undefined;
     let blue = hasBlueRed
       ? clampInt(s.blue, 0, total, 0)
@@ -174,7 +195,6 @@
       m: k.mockExams.map((x) => [x.name, x.date]),
       l: [k.lecture.title, k.lecture.completed, k.lecture.total],
       s: k.subjects.map((x) => [x.id, x.name, x.total, x.blue, x.red, x.currentLap, x.targetLaps]),
-      // QRサイズを抑えるためログは直近10件のみ同期
       g: k.logs.slice(0, 10).map((x) => [
         x.date,
         x.subjectId,
@@ -412,7 +432,6 @@
     document.getElementById("remainingTotalText").textContent =
       `未実施/目標残 ${stats.remaining.toLocaleString()} 問`;
 
-    // 今日の実施報告進捗バー
     const todayDone = calcTodayReportedCount();
     const todayPct = dailyQuota > 0 ? Math.min(100, (todayDone / dailyQuota) * 100) : 100;
     document.getElementById("todayProgressLabel").textContent =
@@ -420,7 +439,6 @@
     document.getElementById("todayProgressPct").textContent = `${Math.round(todayPct)}%`;
     document.getElementById("todayProgressBar").style.width = `${todayPct}%`;
 
-    // 全体3色サマリー
     document.getElementById("chartCenterPct").textContent = `${Math.round(stats.attemptRate)}%`;
     document.getElementById("totalBlueText").textContent = `${stats.totalBlue.toLocaleString()} 問`;
     document.getElementById("totalRedText").textContent = `${stats.totalRed.toLocaleString()} 問`;
@@ -749,42 +767,54 @@
     showToast("報告を取り消しました");
   }
 
-  // ==================== mediLink JSON一括取込（青・赤・灰対応） ====================
+  // ==================== mediLink JSON一括取込（A〜Z 26科目・青赤灰対応） ====================
 
   function getGeminiExtractionPrompt() {
     const names = state.kokushi.subjects.map((s) => s.name).join("、");
     return [
-      "添付したmediLink（QBオンライン）の進捗画面スクリーンショットから、科目ごとの「青（正解）」「赤（不正解）」「灰（未実施）」「総問題数」を読み取り、以下のJSON配列形式のみを出力してください（余計な説明文は不要です）。",
+      "添付したmediLink（QBオンライン）の進捗画面スクリーンショット（複数枚）から、科目ごとの「青（〇 正解）」「赤（× 不正解）」「灰（- 未実施）」「総問題数（青+赤+灰）」を読み取り、JSON配列形式のみを出力してください（余計な説明文は不要です）。",
       "",
+      "※スクリーンショットは複数枚にわたっています。スクロールで重複している科目は1つにまとめて出力してください。",
+      "※科目名はスクリーンショット上の表記（A 消化管 などアルファベット付き）をそのまま出力してください。",
       `対象科目名リスト: ${names}`,
-      "※画像に存在しない科目は省略してください。科目名はできるだけ上記リストに合わせてください。",
-      "※青・赤・灰の具体数値が読み取れる場合はすべて入れ、もし「演習済と総数」しか見えない場合は blue に正解数、red に不正解数（不明なら0）を入れてください。",
       "",
       "出力フォーマット例:",
       "[",
-      '  {"name": "循環器", "blue": 210, "red": 35, "gray": 235, "total": 480},',
-      '  {"name": "消化器", "blue": 300, "red": 40, "gray": 340, "total": 680}',
+      '  {"name": "A 消化管", "blue": 116, "red": 14, "gray": 0, "total": 130},',
+      '  {"name": "B 肝・胆・膵", "blue": 100, "red": 10, "gray": 0, "total": 110}',
       "]"
     ].join("\n");
   }
 
   function findSubjectByName(rawName) {
-    const normalized = String(rawName || "").trim().replace(/\s+/g, "");
-    if (!normalized) return null;
+    const trimmed = String(rawName || "").trim();
+    if (!trimmed) return null;
+    const compact = trimmed.replace(/\s+/g, "");
 
-    let match = state.kokushi.subjects.find((s) => s.name.replace(/\s+/g, "") === normalized);
+    // 1. 完全一致
+    let match = state.kokushi.subjects.find((s) => s.name.replace(/\s+/g, "") === compact);
     if (match) return match;
 
+    // 2. 先頭アルファベット記号 (A〜Z) での厳密一致（E 腎・泌尿器 と W 泌尿器科 の衝突を防止）
+    const codeMatch = trimmed.match(/^([A-Za-z])[\s ]/);
+    if (codeMatch) {
+      const code = codeMatch[1].toUpperCase();
+      match = state.kokushi.subjects.find((s) => s.id.toUpperCase() === code);
+      if (match) return match;
+    }
+
+    // 3. 先頭アルファベットを除いた科目名での厳密一致・エイリアス一致
+    const body = compact.replace(/^[A-Za-z]/, "");
     for (const sub of state.kokushi.subjects) {
+      const subBody = sub.name.replace(/\s+/g, "").replace(/^[A-Za-z]/, "");
+      if (subBody === body) return sub;
       const aliases = SUBJECT_ALIASES[sub.id] || [];
-      if (aliases.some((a) => normalized.includes(a) || a.includes(normalized))) {
+      if (aliases.some((a) => a.replace(/\s+/g, "") === body)) {
         return sub;
       }
     }
 
-    return state.kokushi.subjects.find(
-      (s) => normalized.includes(s.name) || s.name.includes(normalized)
-    );
+    return null;
   }
 
   function applyMedilinkJson() {
@@ -847,7 +877,7 @@
       }
 
       if (updatedCount === 0) {
-        alert("一致する科目が見つかりませんでした。科目名を確認してください。");
+        alert("一致する科目が見つかりませんでした。旧15科目データが残っている場合は「JSON → データを初期化」で26科目に切り替えてから再度お試しください。");
         return;
       }
 
@@ -1086,7 +1116,6 @@
   // ==================== イベント初期化 ====================
 
   function bindEvents() {
-    // タブ切替
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const target = btn.dataset.tab;
@@ -1101,7 +1130,6 @@
       });
     });
 
-    // 実施報告モーダル
     document.getElementById("openReportModalBtn").addEventListener("click", () => openReportModal());
     document.getElementById("openReportModalBtn2").addEventListener("click", () => openReportModal());
     document.getElementById("reportSubjectSelect").addEventListener("change", updateReportSubjectHint);
@@ -1110,13 +1138,11 @@
     });
     document.getElementById("reportForm").addEventListener("submit", submitReport);
 
-    // 実施ログ取消
     document.getElementById("logList").addEventListener("click", (e) => {
       const logId = e.target.dataset.undoLog;
       if (logId) undoLog(logId);
     });
 
-    // ヘッダーボタン
     document.getElementById("openQrModalBtn").addEventListener("click", openQrModal);
     document.getElementById("openBackupModalBtn").addEventListener("click", () => openModal("backupModal"));
     document.getElementById("openSettingsModalBtn").addEventListener("click", () => {
@@ -1128,7 +1154,6 @@
       openModal("settingsModal");
     });
 
-    // 目標設定保存
     document.getElementById("settingsForm").addEventListener("submit", (e) => {
       e.preventDefault();
       state.kokushi.targets = {
@@ -1142,7 +1167,6 @@
       closeModal("settingsModal");
     });
 
-    // 模試
     document.getElementById("addMockBtn").addEventListener("click", () => openMockEditModal());
     document.getElementById("mockList").addEventListener("click", (e) => {
       const editId = e.target.dataset.editMock;
@@ -1155,7 +1179,6 @@
       }
     });
 
-    // 講座コマ数
     document.getElementById("editLectureBtn").addEventListener("click", openLectureEditModal);
     document.getElementById("lecturePlusBtn").addEventListener("click", () => {
       const lec = state.kokushi.lecture;
@@ -1174,7 +1197,6 @@
       }
     });
 
-    // 科目リスト（並び替え・追加・青赤インライン編集・報告・詳細編集）
     document.getElementById("subjectSortSelect").addEventListener("change", (e) => {
       currentSort = e.target.value;
       renderSubjects();
@@ -1211,21 +1233,18 @@
       if (editId) openSubjectEditModal(editId);
     });
 
-    // mediLink JSON取り込み
     document.getElementById("openMedilinkModalBtn").addEventListener("click", () => openModal("medilinkModal"));
     document.getElementById("copyGeminiPromptBtn").addEventListener("click", async () => {
       await copyText(getGeminiExtractionPrompt());
-      showToast("Gemini用プロンプト（青・赤・灰対応）をコピーしました");
+      showToast("Gemini用プロンプト（A〜Z・複数枚対応）をコピーしました");
     });
     document.getElementById("applyMedilinkJsonBtn").addEventListener("click", applyMedilinkJson);
 
-    // QR同期URLコピー
     document.getElementById("copySyncUrlBtn").addEventListener("click", async () => {
       await copyText(document.getElementById("syncUrlInput").value);
       showToast("同期URLをコピーしました");
     });
 
-    // JSONエクスポート / インポート / リセット
     document.getElementById("exportJsonBtn").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
@@ -1258,15 +1277,14 @@
     });
 
     document.getElementById("resetDataBtn").addEventListener("click", () => {
-      if (!window.confirm("すべてのデータを初期状態に戻します。よろしいですか？")) return;
+      if (!window.confirm("すべてのデータを初期状態（A〜Z 26科目）に戻します。よろしいですか？")) return;
       state = createDefaultState();
       saveState();
       renderAll();
       closeModal("backupModal");
-      showToast("データを初期化しました");
+      showToast("A〜Z 26科目で初期化しました");
     });
 
-    // 拡張枠メモ自動保存
     let memoTimer = null;
     document.getElementById("otherMemoInput").addEventListener("input", (e) => {
       state.otherProjects.memo = e.target.value;
@@ -1274,7 +1292,6 @@
       memoTimer = setTimeout(() => saveState(), 400);
     });
 
-    // モーダル閉じる
     document.addEventListener("click", (e) => {
       const closeTarget = e.target.dataset?.closeModal;
       if (closeTarget) closeModal(closeTarget);
