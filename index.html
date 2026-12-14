@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>医師国試スケジューラー</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- 軽量CDNライブラリ（ビルド不要） -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lz-string@1.5.0/libs/lz-string.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-badge">MD</span>
+        <div>
+          <h1>国試スケジューラー</h1>
+          <p class="last-updated" id="lastUpdatedText">未保存</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-primary btn-sm" id="openQrModalBtn" type="button">QR同期</button>
+        <button class="btn btn-outline btn-sm" id="openBackupModalBtn" type="button">JSON</button>
+        <button class="btn btn-outline btn-sm" id="openSettingsModalBtn" type="button">目標設定</button>
+      </div>
+    </div>
+
+    <!-- ハイブリッド型タブバー -->
+    <nav class="tab-bar" role="tablist">
+      <button class="tab-btn active" data-tab="kokushi" role="tab" aria-selected="true" type="button">
+        国試対策
+      </button>
+      <button class="tab-btn" data-tab="other" role="tab" aria-selected="false" type="button">
+        卒業研究・他タスク
+      </button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- ==================== タブ1: 国試対策 ==================== -->
+    <section id="tab-kokushi" class="tab-panel active">
+      <!-- 1. カウントダウン & 1日ノルマ -->
+      <div class="grid-countdown">
+        <article class="card card-hero-long">
+          <div class="card-label" id="examNameLabel">第122回 医師国家試験</div>
+          <div class="countdown-value">
+            <span class="unit-prefix">あと</span>
+            <strong id="examDaysLeft">--</strong>
+            <span class="unit-suffix">日</span>
+          </div>
+          <div class="card-sub" id="examDateText">2028-02-05</div>
+        </article>
+
+        <article class="card card-hero-short">
+          <div class="card-label" id="shortGoalLabel">QB 1周達成＆復習体制構築</div>
+          <div class="short-metrics">
+            <div>
+              <div class="metric-caption">短期目標まで</div>
+              <div class="countdown-value compact">
+                <strong id="shortDaysLeft">--</strong>
+                <span class="unit-suffix">日</span>
+              </div>
+              <div class="card-sub" id="shortDateText">2027-03-31</div>
+            </div>
+            <div class="quota-box">
+              <div class="metric-caption">1日の必要ノルマ</div>
+              <div class="quota-value">
+                <strong id="dailyQuota">--</strong>
+                <span>問 / 日</span>
+              </div>
+              <div class="card-sub" id="remainingTotalText">残り -- 問</div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 模試カウントダウン枠 -->
+      <section class="card mock-section">
+        <div class="section-header">
+          <h2>模試・マイルストーン</h2>
+          <button class="btn btn-outline btn-xs" id="addMockBtn" type="button">+ 追加</button>
+        </div>
+        <div class="mock-list" id="mockList"></div>
+      </section>
+
+      <!-- 2. 全体進捗 & 講座コマ数 -->
+      <div class="grid-summary">
+        <section class="card chart-card">
+          <div class="section-header">
+            <h2>QB 全体達成率</h2>
+            <span class="badge-rate" id="overallRateBadge">0.0%</span>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="overallChart" aria-label="QB全体達成率チャート"></canvas>
+            <div class="chart-center-text">
+              <strong id="chartCenterPct">0%</strong>
+              <span>達成</span>
+            </div>
+          </div>
+          <div class="summary-stats">
+            <div class="stat-item">
+              <span>演習済（累計）</span>
+              <strong id="totalSolvedText">0 問</strong>
+            </div>
+            <div class="stat-item">
+              <span>目標総数</span>
+              <strong id="totalTargetText">0 問</strong>
+            </div>
+            <div class="stat-item">
+              <span>未達成</span>
+              <strong id="totalRemainText">0 問</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="card lecture-card">
+          <div class="section-header">
+            <h2>動画講座・予備枠</h2>
+            <button class="btn btn-outline btn-xs" id="editLectureBtn" type="button">編集</button>
+          </div>
+          <div class="lecture-body">
+            <div class="lecture-title-row">
+              <strong id="lectureTitleText">動画講座（Q-Assist等）</strong>
+              <span id="lecturePctText">0%</span>
+            </div>
+            <div class="progress-track lg">
+              <div class="progress-fill accent-teal" id="lectureBar" style="width: 0%"></div>
+            </div>
+            <div class="lecture-count-row">
+              <span id="lectureCountText">0 / 300 コマ</span>
+              <div class="quick-step">
+                <button class="btn btn-outline btn-xs" id="lectureMinusBtn" type="button">-1</button>
+                <button class="btn btn-primary btn-xs" id="lecturePlusBtn" type="button">+1 コマ完了</button>
+              </div>
+            </div>
+          </div>
+
+          <hr class="divider" />
+
+          <!-- mediLink 一括取り込み導線 -->
+          <div class="medilink-callout">
+            <div>
+              <h3>mediLink 進捗カンタン取込</h3>
+              <p>スクショからGeminiで抽出したJSONを貼るだけで全科目を一括更新できます。</p>
+            </div>
+            <button class="btn btn-primary btn-sm" id="openMedilinkModalBtn" type="button">
+              JSON一括更新を開く
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- 3. 科目・臓器別進捗リスト -->
+      <section class="card">
+        <div class="section-header wrap">
+          <div>
+            <h2>QBオンライン 科目・臓器別進捗</h2>
+            <p class="section-note">初期の問題数は標準的な仮値です。数値は直接編集・科目追加できます。</p>
+          </div>
+          <div class="header-tools">
+            <select id="subjectSortSelect" class="input-sm" aria-label="並び替え">
+              <option value="default">デフォルト順</option>
+              <option value="rateAsc">達成率が低い順</option>
+              <option value="rateDesc">達成率が高い順</option>
+              <option value="remainDesc">残り問題数が多い順</option>
+            </select>
+            <button class="btn btn-outline btn-sm" id="addSubjectBtn" type="button">+ 科目追加</button>
+          </div>
+        </div>
+
+        <div class="subject-list" id="subjectList"></div>
+      </section>
+    </section>
+
+    <!-- ==================== タブ2: 拡張枠 ==================== -->
+    <section id="tab-other" class="tab-panel">
+      <section class="card">
+        <div class="section-header">
+          <h2>卒業研究・他タスク（拡張枠）</h2>
+          <span class="badge-muted">MVP プレースホルダ</span>
+        </div>
+        <p class="section-note">
+          将来のタブ拡張（卒研・実習・マッチング対策など）に備えたスペースです。現在は簡易メモとして保存・同期されます。
+        </p>
+        <textarea id="otherMemoInput" class="textarea" rows="8" placeholder="卒業研究の進捗や病院見学メモなどを自由に残せます（自動保存）..."></textarea>
+      </section>
+    </section>
+  </main>
+
+  <!-- ==================== モーダル: QRコード同期 ==================== -->
+  <div class="modal-backdrop" id="qrModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>PC → スマホ QRコード同期</h3>
+        <button class="icon-close" data-close-modal="qrModal" type="button">&times;</button>
+      </div>
+      <div class="modal-body center">
+        <p class="modal-desc">
+          現在の進捗データを圧縮してURL化しました。スマホのカメラで読み取ると最新データをインポートできます。
+        </p>
+        <div id="qrCodeContainer" class="qr-box"></div>
+        <p class="qr-meta" id="qrMetaInfo"></p>
+        <div class="url-copy-row">
+          <input type="text" id="syncUrlInput" class="input" readonly />
+          <button class="btn btn-primary btn-sm" id="copySyncUrlBtn" type="button">URLコピー</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== モーダル: mediLink JSON取り込み ==================== -->
+  <div class="modal-backdrop" id="medilinkModal" aria-hidden="true">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3>mediLink進捗 JSON一括取り込み</h3>
+        <button class="icon-close" data-close-modal="medilinkModal" type="button">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="step-box">
+          <div class="step-header">
+            <strong>STEP 1: Gemini用抽出プロンプトをコピー</strong>
+            <button class="btn btn-outline btn-xs" id="copyGeminiPromptBtn" type="button">プロンプトをコピー</button>
+          </div>
+          <p class="step-desc">
+            mediLinkの進捗画面スクショをGeminiに添付し、コピーしたプロンプトをそのまま送信してください。
+          </p>
+        </div>
+
+        <div class="step-box">
+          <div class="step-header">
+            <strong>STEP 2: 出力されたJSONを貼り付けて反映</strong>
+          </div>
+          <textarea
+            id="medilinkJsonInput"
+            class="textarea code-font"
+            rows="9"
+            placeholder='[{"name": "循環器", "solved": 210, "total": 450}, {"name": "呼吸器", "solved": 180, "total": 420}]'
+          ></textarea>
+          <div class="form-check">
+            <label>
+              <input type="checkbox" id="updateTotalCheckbox" checked />
+              JSONに <code>total</code>（総問題数）が含まれる場合は総問題数も更新する
+            </label>
+          </div>
+          <div class="modal-footer-inline">
+            <button class="btn btn-outline" data-close-modal="medilinkModal" type="button">キャンセル</button>
+            <button class="btn btn-primary" id="applyMedilinkJsonBtn" type="button">進捗を一括反映</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== モーダル: 目標設定 ==================== -->
+  <div class="modal-backdrop" id="settingsModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>目標日程の設定</h3>
+        <button class="icon-close" data-close-modal="settingsModal" type="button">&times;</button>
+      </div>
+      <form id="settingsForm" class="modal-body">
+        <div class="form-group">
+          <label for="inputExamName">長期目標（国試名）</label>
+          <input type="text" id="inputExamName" class="input" required />
+        </div>
+        <div class="form-group">
+          <label for="inputExamDate">国試本番日</label>
+          <input type="date" id="inputExamDate" class="input" required />
+        </div>
+        <hr class="divider" />
+        <div class="form-group">
+          <label for="inputShortTitle">短期目標タイトル</label>
+          <input type="text" id="inputShortTitle" class="input" required />
+        </div>
+        <div class="form-group">
+          <label for="inputShortDate">短期目標の期限日（1日ノルマ計算基準）</label>
+          <input type="date" id="inputShortDate" class="input" required />
+        </div>
+        <div class="modal-footer-inline">
+          <button class="btn btn-outline" data-close-modal="settingsModal" type="button">キャンセル</button>
+          <button class="btn btn-primary" type="submit">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== モーダル: JSONバックアップ ==================== -->
+  <div class="modal-backdrop" id="backupModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>JSONエクスポート / インポート</h3>
+        <button class="icon-close" data-close-modal="backupModal" type="button">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="backup-block">
+          <strong>バックアップを保存</strong>
+          <p class="modal-desc">全データをJSONファイルとしてダウンロードします。</p>
+          <button class="btn btn-primary btn-sm" id="exportJsonBtn" type="button">JSONをダウンロード</button>
+        </div>
+        <hr class="divider" />
+        <div class="backup-block">
+          <strong>バックアップから復元</strong>
+          <p class="modal-desc">エクスポートしたJSONファイルを選択すると現在のデータに上書きします。</p>
+          <input type="file" id="importJsonFile" accept="application/json,.json" class="input" />
+        </div>
+        <hr class="divider" />
+        <div class="backup-block">
+          <strong>初期データにリセット</strong>
+          <p class="modal-desc">すべての編集内容を破棄して初期状態に戻します。</p>
+          <button class="btn btn-danger btn-sm" id="resetDataBtn" type="button">データを初期化</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== モーダル: 汎用編集（科目・模試・講座） ==================== -->
+  <div class="modal-backdrop" id="editModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="editModalTitle">編集</h3>
+        <button class="icon-close" data-close-modal="editModal" type="button">&times;</button>
+      </div>
+      <form id="editModalForm" class="modal-body"></form>
+    </div>
+  </div>
+
+  <!-- トースト通知 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
